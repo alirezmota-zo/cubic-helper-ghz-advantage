@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Exact deterministic GHZ advantage on cubic helper networks},pdfauthor={Ali Reza Motavalli},pdfsubject={Balanced parallel flows and measured-key phase boundaries},pdfkeywords={GHZ distillation, helper networks, balanced flow, cubic graph, arithmetic tensor geometry}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.15em}
+\title{Exact deterministic GHZ advantage on cubic helper networks\\[.4em]
+\large Balanced parallel flows and measured-key phase boundaries}
+\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A network of Bell pairs can yield more shared GHZ bits than the independent private edge bits obtained by measuring those pairs separately. We determine both asymptotic rates for a family with $n$ recipients and $n$ helpers, equal links between unequal-index helpers and recipients, and an inner helper graph that is either a cycle or any simple three-edge-connected cubic graph. If $c$ is the spoke capacity and $2W$ the common inner degree in capacity units, the exact deterministic GHZ and measured-key rates are respectively
+\[
+\min\!\left\{c(n-1),\frac{cn(n-2)+2W}{n-1}\right\},
+\qquad
+\min\!\left\{c(n-1),\frac{cn(n-2)}{n-1}+\frac{nW}{(n-1)^2}\right\}.
+\]
+The formulas also hold for nonnegative mixtures of spanning cycles and three-edge-connected cubic graphs. The main structural result is a rational balanced parallel-flow rigidity certificate for every simple three-edge-connected cubic graph. It is preserved by joining two subdivided edges, using a normalized limit and a divergence-free perturbation. Tutte's cubic construction theorem then gives the full class. A deterministic search constructs it over a prime field of size below $10n$ in polynomial time. Finite-field transfer turns the certificate into a local commuting-Pauli transformation with uniform parity support; every recipient receives all but one helper label and corrects the remaining phase. An explicit binary Petersen certificate shows the construction is not limited to Hamiltonian mixtures. We distinguish deterministic LOCC from heralded tensor restriction, give an all-field spectral comparison for both coherent gadgets, and record exact finite combinatorial and rank verification. Grouped sparse spokes yield a further exact high-inner-capacity phase with arbitrarily many recipients and fixed helper count. The gap is strict on specified wire-capacity intervals, but its relative size tends to zero as the number of recipients increases.
+\end{abstract}
+
+\section{Model and main results}
+
+The distinction between independent private edge bits and coherent Bell-pair links is operational. Nilsson's three-helper triangle protocol gives four deterministic GHZ bits where the separately measured network has rate $15/4$ \cite{Nilsson}. We study a larger family, identify two exact rate boundaries, and give a graph-theoretic criterion that enables a deterministic coherent protocol even for non-Hamiltonian helper graphs.
+
+There are $n\ge3$ helpers $H_i$ and $n$ designated recipients $T_i$, indexed by $i=0,\ldots,n-1$. The inner graph has the helpers as its vertices. On each pair $H_j,T_i$ with $j\ne i$ a spoke has capacity $c\ge0$; there are no matching-index spokes or recipient--recipient edges. Inner capacities $x_e\ge0$ are specified independently. We allow trusted helpers, free public classical communication, local ancillas and discarding, but no additional shared entanglement or uncharged private links.
+
+Capacities denote Bell-qubit pairs or private binary bits per copy. For real capacities use inventories $\lfloor N c_e\rfloor$ at block length $N$ and take the rate closure. Let $G$ be the supremum asymptotic rate of exact deterministic GHZ output (the same pure target after correction on every positive-probability branch). Let $P$ be the asymptotic key rate after separately measuring each Bell pair to produce an independent private edge bit. In $P$, the subsequent classical public discussion may be arbitrary, with vanishing error and leakage. The constructions below in fact give exact uniform keys in the rational rate closure. A measurement of a GHZ output is a key; unrestricted quantum key can be as powerful as quantum GHZ \cite{Nilsson}. Our comparison is with the separately processed source, not unrestricted quantum key.
+
+\begin{definition}[Inner inventory classes]
+Write $d=n-1$, $X=\sum_e x_e$ and $W=X/n$. The density condition is
+\begin{equation}\label{density}
+ x(A)\le\frac{nW}{d}(|A|-1)\qquad
+ (\varnothing\ne A\subsetneq\{H_0,\dots,H_{n-1}\}),
+\end{equation}
+where $x(A)$ is the sum of inner capacities wholly within $A$. The degree--cut condition is common weighted degree $2W$ and every nontrivial inner cut of weight at least $2W$. The latter gives $x(A)\le W(|A|-1)$ and implies \eqref{density}. For $W>0$, the normalized degree--cut condition is the usual symmetric travelling-salesman subtour condition. We do not equate it with the convex hull of tours.
+\end{definition}
+
+\begin{theorem}[Exact rate diagram]\label{mainrate}
+If \eqref{density} holds, then
+\begin{equation}\label{measured}
+ P(c,x)=\min\left\{cd,\frac{cn(n-2)}d+\frac{nW}{d^2}\right\}.
+\end{equation}
+If the degree--cut condition holds, then
+\begin{equation}\label{bellupper}
+ G(c,x)\le\min\left\{cd,\frac{cn(n-2)+2W}{d}\right\}.
+\end{equation}
+Equality in \eqref{bellupper} holds whenever $x$ is a nonnegative linear combination of edge indicators of spanning Hamiltonian cycles and spanning simple three-edge-connected cubic graphs. In particular:
+\begin{itemize}
+\item for a cycle of edge capacity $w$, $W=w$;
+\item for any simple three-edge-connected cubic graph of edge capacity $w$, $W=3w/2$.
+\end{itemize}
+These equalities concern deterministic LOCC, not the asymptotic subrank under arbitrary tensor restriction.
+\end{theorem}
+
+\begin{corollary}[Strict gap]\label{gapcor}
+For the equality classes of Theorem~\ref{mainrate}, put $c>0$. Then $G>P$ exactly when $0<W<cd/n$. For $0\le W\le c/2$,
+\[
+ G-P=\frac{(n-2)W}{d^2},
+\]
+and for $c/2\le W\le cd/n$ the gap is $(cd-nW)/d^2$. Outside this interval the gap is zero. Its maximum is $c(n-2)/(2d^2)$ at $W=c/2$. The ratio is also maximized there: it is increasing on the first linear interval and decreasing on the second, and its peak is $2d^3/(2d^3-(n-2))=1+O(n^{-2})$. In particular $c=2,w=1$ on a cycle gives $G=2d$ and $P=2d-(n-2)/d^2$; this holds on every genuine induced odd helper cycle $n\ge5$ and also on even cycles. The parity of $n$ is not essential. For $n=3$, the weighted formulas are exactly Nilsson's earlier equation (15) \cite{Nilsson}.
+\end{corollary}
+
+The new cubic assertion rests on the following algebraic theorem. Orient each edge $e=(u,v)$, and let $w_e$ denote a vector rather than its capacity. We will distinguish these two uses by bold notation for vectors.
+
+\begin{definition}[Balanced parallel certificate]\label{certdef}
+Over a field $k$, a balanced parallel certificate is a choice $\mathbf w_e\in k^3\setminus\{0\}$ satisfying signed divergence zero at each vertex and the implication
+\begin{equation}\label{rigidity}
+ h_u-h_v\in k\mathbf w_e\ \text{ for every edge }e=(u,v)
+ \quad\Longrightarrow\quad h:V\to k^3\ \text{is constant}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Universal cubic certificate]\label{universal}
+A finite connected simple cubic graph admits a balanced parallel certificate over $\Q$ if and only if it is three-edge-connected. In the affirmative case certificates exist over every sufficiently large prime field. A certificate over any field implies three-edge-connectivity.
+\end{theorem}
+The proof is in Section~\ref{universalproof}. Section~\ref{classical} proves the measured rate and the deterministic upper bound; Sections~\ref{coherent}--\ref{cubicprotocol} give the attaining constructions. The explicit binary Petersen certificate in Section~\ref{petersen} verifies a non-Hamiltonian example without using the existence proof. Sections~\ref{structural}--\ref{arith} explain structural decomposition and the tensor consequence.
+
+\section{Measured-key and deterministic upper bounds}\label{classical}
+
+\subsection{The fractional entropy converse}
+
+Let $V$ be any finite network containing the $n$ recipients. Choose simplex positions $p_v\in\Delta_{n-1}$, fixing $p_{T_i}=e_i$, and put
+\[
+ D(u,v)=\tfrac12\|p_u-p_v\|_1 .
+\]
+For each $i$ and $0<t\le1$, define $S_i(t)=\{v:p_{vi}\ge t\}$ and $B_i(t)=V\setminus S_i(t)$. Assign the latter sets fractional weight $\mathrm{d}t/(n-1)$. There are only finitely many distinct sets on a finite network. Each $B_i(t)$ misses recipient $T_i$, every vertex is covered by total fractional weight one, and the sum of all weights is $n/d$. Indeed $\sum_i p_{vi}=1$.
+
+The Csisz\'ar--Narayan trusted-helper formula and its fractional-partition dual \cite{CN,PIN} imply
+\begin{equation}\label{classicalcost}
+ P\le \frac{1}{d}\sum_{uv}x_{uv}D(u,v).
+\end{equation}
+To see its exact coefficient, the total unnormalized measure of $S$ containing at least one of $u,v$ is $\sum_i\max(p_{ui},p_{vi})=1+D(u,v)$. The coefficient of an independent edge bit in $H(X_V)-\sum_B\lambda_B H(X_B\mid X_{B^c})$ is consequently $D(u,v)/d$.
+
+This argument is uniform over finite relay refinements, even when their vertex sets change with block length. For clarity, let all observations $X_v$ include finite independent private randomness, $F$ be the public interactive transcript, and let the reference key $K$ have alphabet size $M\ge2$. All $F,K$ are deterministic functions of $X_V$. Suppose each recipient recovers $K$ with error at most $\epsilon\le1/2$, and the joint key--transcript distribution is within total variation $\epsilon'\le1/2$ of $U_M\otimes P_F$, where $P_F$ is the actual transcript marginal. Write $\Lambda=\sum_B\lambda_B=n/d$. The interactive chain rule gives $\sum_B\lambda_B H(F\mid X_{B^c})\le H(F)$: at every public step the conditional entropy is zero for sets not containing the sender and is bounded by the unconditional step entropy otherwise. Public adaptive scheduling causes no change after conditioning on the previous transcript. Ordered conditional chain rules also give the fractional bound $\sum_B\lambda_B H(X_B\mid X_{B^c},F,K)\le H(X_V\mid F,K)$, since each vertex is covered with weight one. For each $B$, one missing recipient is in $B^c$, so Fano's bound gives $H(K\mid X_{B^c},F)\le h_2(\epsilon)+\epsilon\log_2 M$. Summing the identity
+\[
+ H(X_B\mid X_{B^c})=H(F\mid X_{B^c})+H(K\mid X_{B^c},F)
+   +H(X_B\mid X_{B^c},F,K)
+\]
+and using the finite-alphabet entropy continuity bound for the stated secrecy error proves
+\begin{equation}\label{finiteerror}
+ (1-\epsilon'-\Lambda\epsilon)\log_2 M
+ \le \frac1d\sum_{uv}x_{uv}D(u,v)+h_2(\epsilon')+\Lambda h_2(\epsilon).
+\end{equation}
+Private randomness cancels by vertex coverage one. The constant $\Lambda$ depends on the number of recipients, not the number of helpers. The more general separate-link ceiling of Nilsson \cite[Theorem~3]{Nilsson} also applies directly: the unnormalized $S$ weights have vertex coverage one, total $n$, and edge coefficient $1-\sum_i\min(p_{ui},p_{vi})=D(u,v)$. That prior theorem covers even biased separate-link quantum measurements and classical adaptation. We use the independently measured private-bit model in the constructive rate equality.
+
+For the network of Section~1 choose $p_{H_i}$ uniform on the $d$ coordinates other than $i$. Each inner edge has length $1/d$, and each spoke length $(n-2)/d$. Hence the total price is
+\begin{equation}\label{cost}
+ cn(n-2)+\frac{nW}{d}.
+\end{equation}
+Combining \eqref{classicalcost} with the recipient cut of capacity $cd$ proves the upper bound in \eqref{measured}.
+
+\subsection{Matching omniscience rates}
+The classical capacity equals total edge entropy minus the minimum sum of communication-for-omniscience rates \cite{CN,PIN}. For independent edge symbols, the linear constraints are $\sum_{v\in B}r_v\ge x(B)$ for every subset missing a recipient, where $x(B)$ is its internal edge capacity. When $nW\le cd$, take
+\[
+ r_H=c(n-2)+\frac{nW}{d},\qquad
+ r_T=\frac{c-nW/d}{d}.
+\]
+Both are nonnegative. Let $h,t$ count the helpers and recipients in $B$, and let $s$ be the number of indices present in both. Then $t\le d$, $s\ge\max(0,h+t-n)$ and the internal spoke capacity is $c(ht-s)$. If $h=0$ the constraint is immediate. For $h\ge1$ the function
+\[
+ c(ht-\max(0,h+t-n))-t r_T
+\]
+is nondecreasing for $0\le t\le d$. Its slopes are $ch-r_T$ and $c(h-1)-r_T$, nonnegative for $h\ge2$; for $h=1$ the latter segment has no positive length on this interval. It suffices to check $t=d$. For $1\le h<n$, \eqref{density} gives
+\[
+ x(B)\le \frac{nW}{d}(h-1)+c[h(n-2)+1]=h r_H+d r_T.
+\]
+For $h=n$ use $X=nW$; equality holds at $t=d$. This proves all constraints. Subtracting $n(r_H+r_T)$ from $n(cd+W)$ gives $cn(n-2)/d+nW/d^2$. For $nW\ge cd$ discard excess inner capacity by proportional scaling to the threshold; the measured rate there equals $cd$. This proves \eqref{measured}. Section~\ref{coherent} gives a constructive linear exact-key version of this achievability.
+
+\subsection{The deterministic quantum converse}
+The recipient cut bounds $G\le cd$ by Schmidt rank. For the other bound partition the nodes into $n$ groups each containing one recipient. Assign all helpers except $H_0$ to $T_0$ and assign $H_0$ to $T_1$. Every helper has precisely one retained internal spoke; $cn(n-2)$ spoke capacity crosses groups. Under common inner degree $2W$ the separated helper contributes $2W$ more. Nilsson's Bell-network partition converse \cite[Proposition~2]{Nilsson} holds for every partition into $r\ge2$ groups meeting the recipients: a key of alphabet $M$ and error $\epsilon$ satisfies
+\[
+ M^{r-1}(1-\epsilon)^r\le 2^{B_{\cal P}},
+\]
+where $B_{\cal P}$ is the crossing Bell capacity. The source explicitly transfers this to deterministic GHZ via measuring the pure target. Taking $r=n$, exact output or vanishing error, proves \eqref{bellupper}. One must not apply this converse to an arbitrary tensor restriction or a heralded branch without accounting for its probability.
+
+\section{Exact coherent achievability from linear omniscience}\label{coherent}
+We recall a constructive mechanism (compare \cite[Proposition~5]{Nilsson}) and give a finite-field proof suitable for all the rational capacities used here. Scale edge capacities and feasible omniscience rates to nonnegative integers in symbols, choose $q=2^s$ sufficiently large, and give every edge symbol one independent variable over $\F_q$. Vertex $v$ broadcasts $r_v$ linear combinations of its incident variables. The coefficient matrix has distinct formal variables for permitted row-column positions and zeros elsewhere. For each recipient $i$, its unknown edge-variable columns can be matched to distinct incident discussion rows: for any subset of unknown columns their endpoints form a set $B$ missing $i$, and the rate constraint bounds its internal edge-symbol count by the number of available rows. This is Hall's condition. The corresponding square minor has a nonzero determinant polynomial (the matching monomial is distinct from all other permutation monomials). The finite product of one such minor per recipient is nonzero, and does not vanish at every point over a sufficiently large finite field of characteristic two. Choose coefficients where all minors survive. Every recipient now recovers the complete edge string from its local variables and public syndrome $y$.
+
+Uniform independent source symbols conditioned on $y$ are uniform on an affine fiber of dimension $m-\rank A$, where $m$ counts all edge symbols and $A$ is the discussion matrix. Every recipient can compute common free coordinates of that fiber, giving exact key independent of $y$. The key dimension is at least $m-\sum_v r_v$.
+
+For Bell input, use the coherent uniform superposition of duplicated edge variables. Compute each local syndrome into ancillas reversibly and measure it in the basis, broadcasting $y$; the residual vector is the uniform coherent affine fiber. Each recipient's local variable tuple on that fiber determines the entire string, hence the common free coordinates. Its allowed basis tuples correspond bijectively to those coordinates, so a local isometry replaces them by the common label and zeros other registers. Helpers Fourier-measure all of their residual variable registers (binary Hadamards in the chosen additive coordinates), erasing them. Since their labels are affine-linear functions of the common coordinates given $y$, the resulting branch phase is a known character, correctable at one recipient using the publicly announced outcomes. Every positive-probability branch is the same GHZ state after correction. This uses no uncharged wires. Rational symbol capacities translate to physical qubits by field-size scaling and repetition; approximation from below gives the real rate closure, with negligible leftover capacity. No claim is made that each block of irrational normalized capacity attains the limiting rate exactly.
+
+There is an especially simple binary realization of the spoke-only inventory, avoiding finite-field matrix selection. On $d=n-1$ copies of the unit-spoke network, each helper star deterministically creates $d$ independent GHZ labels $y_{k,j}$, $1\le j\le d$, on all recipients except $T_k$. A helper can generate the star GHZ by coherent copying and teleportation, then erase its own label by an $X$-basis measurement and announce the phase for local correction. No helper label remains. Terminal $T_i$ knows all rows except $k=i$, and broadcasts the computational-basis parity
+\[
+ b_i=\sum_{j=1}^{d} y_{i+j,j}\pmod 2,
+\]
+where the first index is modulo $n$. It knows every variable in that sum. Each variable occurs in precisely one of the $n$ parities (that of $i=k-j$); therefore the equations are independent. Terminal $T_i$ recovers each missing entry $y_{i,j}$ from $b_{i-j}$, whose other entries it has. Computing and measuring these local parity ancillas projects the uniform coherent label array onto a uniform affine fiber of dimension $nd-n=n(n-2)$. Every terminal can bijectively encode the same free coordinates, yielding exactly $n(n-2)$ common GHZ bits on $d$ copies. Scale and repeat. This directly gives the deterministic residual rate $cn(n-2)/d$, while the general coherent omniscience construction above also proves exact-key achievability for the weighted measured rate.
+
+\section{Cycle gadget and mixture equality}\label{cycles}
+Let the inner helper graph be an ordinary cycle of unit Bell pairs. Its normalized state is
+\[
+ 2^{-n/2}\sum_{x\in\F_2^n}\bigotimes_i |x_{i-1},x_i\rangle.
+\]
+Each helper applies a controlled NOT from its first to second qubit and then Hadamard on its first. The amplitude at the tuple $z_i=(a_i,b_i)$ is
+\[
+ 2^{-n}\!\sum_{x:x_{i-1}+x_i=b_i\ \forall i}(-1)^{\sum_i a_i x_{i-1}} .
+\]
+There are no solutions unless $\sum_i b_i=0$; otherwise two, differing by the all-ones vector. Their contributions cancel unless $\sum_i a_i=0$. On surviving tuples the amplitude has modulus $2^{1-n}$, and sign computed by fixing $x_{n-1}=0$ and solving recursively. This is the cycle generalization of Nilsson's triangle transform \cite[Section~2]{Nilsson}.
+
+Helper $H_i$ coherently copies its two-symbol basis label into $n-1$ registers and teleports all copies to the corresponding $T_j$ on links with $j\ne i$, consuming two Bell qubits per spoke. The copies include the original label register; no helper retains it. Computational-basis copying is an isometry on the basis label, not cloning arbitrary states. Corrected teleportation is the identity channel on the possibly entangled label, with no residual correlated helper label. Each recipient receives all but one $z_i$, so reconstructs the missing tuple using $\sum_i z_i=0$; all recode the same $2(n-1)$ free bits, and one recipient removes the known sign. The output is exactly $2(n-1)$ GHZ bits with certainty.
+
+With cycle capacity $w$, use scaled copies of this gadget at total spoke capacity $2w$. When $2w\le c$, use the residual spoke-only inventory of capacity $c-2w$ from Section~\ref{coherent}. The sum $2dw+(c-2w)n(n-2)/d$ equals the claimed partition upper. When $2w\ge c$, discard excess cycle capacity to use $w=c/2$. The output reaches the recipient cut. This covers every cycle, including odd holes.
+
+The cubic analogue established next consumes its uniform weighted degree $3w$ in each spoke and yields $3dw$ bits. Thus for a nonnegative mixture of spanning cycles and certified spanning cubic graphs, each component gadget uses its degree allocation. The sum of those degrees is $2W$; the whole graph has that common degree, and each nontrivial cut has capacity at least $2W$ because the corresponding cut of each underlying component has capacity at least its degree. Use all gadgets if $2W\le c$ and supplement by the spoke-only residual. Otherwise scale their coefficients down uniformly to $2W=c$. This proves Theorem~\ref{mainrate} after the cubic certificate theorem. The mixture class is strictly larger than the Hamiltonian-cycle cone by the explicit Petersen example, but no equality with the entire subtour polytope is asserted.
+
+\section{Balanced flows produce the cubic GHZ gadget}\label{cubicprotocol}
+
+\begin{theorem}[Coherent parity support]\label{paulitheorem}
+If a simple connected cubic helper graph admits a balanced parallel certificate over a prime field $\F_q$, its unit Bell-qudit inner inventory with three Bell qudits on each spoke deterministically yields a $q^{3(n-1)}$-level GHZ state on the recipients. Consequently it attains the cubic rate diagram of Theorem~\ref{mainrate}.
+\end{theorem}
+
+\begin{proof}
+Fix the orientations and a certificate. For every edge choose independent row covectors $\alpha_e,\beta_e$ with $\alpha_e\times\beta_e=\mathbf w_e$ and let $A_e h=(\alpha_e\cdot h,\beta_e\cdot h)$. Such rows exist over every field: if $\mathbf w=(x,y,z)$, $z\ne0$, use $(1,0,-x/z)$ and $(0,z,-y)$, cyclically permuting otherwise. The map has rank two, kernel the indicated line, and symplectic pullback $\mathbf w_e\cdot(h\times k)$.
+
+At each vertex $v$ put the three incident labels $A_e h$ on the three edge ports, with the second Pauli coordinate reversed for incoming edges. By divergence the resulting linear map $L_v:\F_q^3\to(\F_q^2)^3$ has isotropic image. It is injective: otherwise a nonzero label supported at that single vertex would satisfy all parallel conditions in Definition~\ref{certdef}. Hence its image is a maximal isotropic subspace.
+
+For each port use $X(a)|x\rangle=|x+a\rangle$, $Z(b)|x\rangle=\zeta^{bx}|x\rangle$, with $\zeta=e^{2\pi i/q}$. For odd $q$ put $P(a,b)=X(a)Z(b)$; for $q=2$ put $P(a,b)=i^{ab}X(a)Z(b)$. Their $q$th powers are identity, and $P\otimes\overline P$ fixes the normalized Bell qudit exactly. Different Pauli labels are Hilbert--Schmidt orthogonal, and nonzero-label Paulis traceless.
+
+For $j=1,2,3$, define $S_{v,j}$ as the tensor product of port Paulis $P(A_e e_j)$ at the tail and their complex conjugates at the head. These local three generators commute by the vanishing symplectic form. Use the group lift $S_v(h)=\prod_j S_{v,j}^{h_j}$; it is an exact representation of the additive group, including in binary characteristic. The simultaneous character projectors are
+\[
+ \Pi_{v,z}=q^{-3}\sum_{h\in\F_q^3}\zeta^{-h\cdot z}S_v(h).
+\]
+They are orthogonal projectors summing to identity; each has trace one by injection and the Pauli trace identity. Choose a local unitary mapping their common eigenbasis to the standard basis $|z\rangle$.
+
+Before the basis change, the joint probability of labels on the inner Bell state is
+\begin{equation}\label{born}
+ q^{-3n}\sum_{(h_v)}\zeta^{-\sum_v h_v\cdot z_v}
+   \langle\Phi_{\rm inner}|\bigotimes_v S_v(h_v)|\Phi_{\rm inner}\rangle.
+\end{equation}
+The expectation factors across edges. The Bell identity $\langle\Phi|U\otimes V|\Phi\rangle=q^{-1}\Tr(U^{\mathsf T}V)$ and orthogonal Pauli labels make it zero unless $A_e(h_u-h_v)=0$ for every edge. The certificate forces all $h_v$ equal. For any constant $h$, the product is the product of the global generators $j$, each fixing all edge Bell states individually, so the expectation is exactly one. Thus \eqref{born} is $q^{-3(n-1)}$ on $\sum_v z_v=0$ and zero otherwise.
+
+After basis change we have a pure state uniform in modulus on that parity support, not necessarily with equal phases. Copy the three-symbol helper labels into the $n-1$ registers for their corresponding recipients and teleport all copies, with corrections, exactly as in the cycle gadget. Every recipient has all but one label, reconstructs the full tuple, encodes its common free coordinates, and one local diagonal unitary removes the known phase of the transformed pure state. Every branch produces the $q^{3d}$-level GHZ.
+
+For prime qudits $q\ne2$, convert $N$ Bell qubits exactly to $k$ Bell qudits whenever $2^N\ge q^k$: put $D=2^N$, $M=q^k$. On one endpoint use the cyclic-window POVM, with $D$ windows $S_j=\{j,j+1,\dots,j+M-1\}\bmod D$ and Kraus operators $P_{S_j}/\sqrt M$. Each label lies in exactly $M$ windows, so completeness holds. Every outcome has probability $1/D$ and yields a rank-$M$ maximally entangled state after common relabelling. The same operation converts a shared GHZ label of dimension $D$ to $M$. With large blocks the rounding loss in logarithmic capacity is less than one per full block, so exact-output asymptotic rates use the same normalized units. No qudit conversion is needed for the binary example. Since a certificate implies every nontrivial cut has at least three edges (Section~\ref{universalproof}), Theorem~\ref{mainrate}'s degree--cut bound applies. Run the gadget at $3w$ of the spokes and use the spoke-only residual when $3w\le c$; otherwise truncate the inner inventory to $w=c/3$. This gives the matching deterministic upper.
+\end{proof}
+
+The input resource and uniform-support proof are distinct from routing an already prepared multipartite graph state. Prior stabilizer operations, coherent network coding, and the Pauli form method for three recipients are established precedents \cite{Nilsson,NetworkCoding}; the certificate relates their use here to a specific graph-rigidity condition.
+
+\section{Existence for every simple 3-edge-connected cubic graph}\label{universalproof}
+
+\begin{proof}[Proof of Theorem~\ref{universal}]
+First, necessity over any field: a one-edge cut forces that edge's direction zero by divergence; a two-edge cut has two nonzero parallel directions by the same divergence. A piecewise constant potential with a nonzero difference in their common span violates \eqref{rigidity}. Thus certification implies three-edge-connectivity.
+
+For sufficiency work first over $\Q$. On any connected graph choose a signed integral fundamental-cycle matrix $C$, with one row per fundamental cycle. Its rows form a basis of vector flows in each coordinate; a flow is therefore $\mathbf w=C^{\mathsf T}Z$ for a coefficient matrix $Z$ with three columns. The rank of the cross-product constraint matrix for $\mathbf w_e\times(h_u-h_v)=0$ is tested by minors polynomial in $Z$. The maximum permitted rank is $3n-3$ because constant potentials always lie in the kernel.
+
+\emph{Generic selection.} If a certificate exists, one full-rank minor is nonzero as a polynomial. For each edge select a coordinate nonzero at that witness, whose polynomial factor keeps the edge direction nonzero. If $e,f$ are distinct edges of a three-edge-connected graph, deleting both leaves the graph connected. Paths in that deletion graph joining each edge's endpoints yield one cycle using $e$ but not $f$, and another using $f$ but not $e$. Thus the vector flow coordinates on $e,f$ can be independently prescribed. A selected component of $\mathbf w_e\times\mathbf w_f$ is therefore a nonzero polynomial. Multiply this factor, the full-rank minor and the selected edge-coordinate factors. The product is a nonzero polynomial over $\Q$, hence nonzero on some integer grid point (induct on the number of variables using the univariate root bound). We can choose a certificate with any specified pair of distinct edge directions nonparallel.
+
+\emph{Joining two edges.} Subdivide chosen edges $e,f$ by new vertices $a,b$ and add edge $ab$. Use the preceding choice of nonparallel directions $\mathbf w_e,\mathbf w_f$. On each split edge retain its old direction for both segments. Temporarily put zero flow on $ab$, leaving a divergence-free extended flow. Choose $v\in\Q^3$ outside $\spanof(\mathbf w_e,\mathbf w_f)$.
+
+At first consider only a normalized limiting \emph{constraint matrix}: use the split and unchanged old directions, but direction $v$ on $ab$. This limiting constraint system is not asserted to be a divergence-free flow. It has constants-only kernel. Summing the two parallel differences along each split edge shows that the old vertices give an original parallel potential, hence coincide at $h_0$. The two new offsets have the form
+\[
+ h_a-h_0=\alpha\mathbf w_e,\qquad h_b-h_0=\beta\mathbf w_f.
+\]
+Their difference must be parallel to $v$; independence of the three directions forces both offsets zero. Thus the normalized limiting matrix has rank $3(n+2)-3$.
+
+Choose an oriented simple cycle through $ab$ (the subdivided old graph without $ab$ is connected) and add the signed vector circulation $\varepsilon v$ along that cycle. On $ab$ the actual direction is $\varepsilon v$; on other edges it is the old split or unchanged vector plus $0$ or $\pm\varepsilon v$. This is divergence free for every rational $\varepsilon$. For nonzero $\varepsilon$ divide the cross-product equations on $ab$ by $\varepsilon$, which does not change their kernel. The resulting normalized matrix is polynomial in $\varepsilon$ and equals the full-rank limiting constraint matrix at zero. A full-rank minor has nonzero constant term. Choose a nonzero rational parameter avoiding its finitely many roots and the finitely many parameter values where an old edge direction vanishes. The actual perturbed flow is then certified. This argument selects an exact rational parameter, not a limiting or approximate physical protocol.
+
+\emph{Base and generation.} The tetrahedral graph $K_4$ has a certificate by planar duality: place its four dual vertices at $0,e_1,e_2,e_3$ and use oriented differences along adjacent dual faces as primal flows. Divergence vanishes by cancellation of face differences. Any parallel potential gives coefficients $\lambda_e$ whose cycle equation is exactly the dual equilibrium-stress equation: sum the edge differences around every face. At each tetrahedral dual vertex its three incident difference vectors are linearly independent, so all coefficients vanish and the potential is constant.
+
+The classical cubic corollary of Tutte's three-connected graph construction says that each finite simple three-connected cubic graph is obtained from $K_4$ by repeatedly subdividing two distinct edges and joining their new vertices, keeping three-connectivity \cite{Tutte,Goring}. The general inverse operation removes an edge and suppresses its degree-two ends; for a cubic graph both ends are suppressed, yielding a smaller cubic graph. This is the prior graph generation theorem, not a new Hamiltonicity result.
+
+A simple three-edge-connected cubic graph is three-vertex-connected. It has no articulation vertex (two separated components would each require at least three incident edges). If deletion of two vertices separates it, each resulting component needs at least three crossing edges to the two deleted vertices. There can be only two components, each with three crossings, and no edge joining the deleted pair. Neither component attaches exclusively to one of the deleted vertices, for that would give an articulation. Hence the attachments are split two and one; adjoining the deleted vertex with two attachments to its component makes a cut of size two, a contradiction. Therefore Tutte's construction applies, and every intermediate graph is also three-edge-connected. Inducting by the joining operation proves rational certification for all graphs in the theorem.
+
+Finally multiply the rational flow by a common integer denominator. Its full-rank cross-product minor remains a nonzero integer and each edge vector has some nonzero integer coordinate. Excluding primes dividing the product of these numbers preserves the rank and the nonzero directions upon reduction; divergence is linear and survives. This proves the finite-prime statement.
+\end{proof}
+
+In particular all simple three-edge-connected cubic helper graphs, Hamiltonian or not, satisfy Theorem~\ref{paulitheorem}. No universal binary certificate or arbitrary-degree analogue is asserted.
+
+
+\subsection{A constructive prime and polynomial certificate search}
+\label{algorithm}
+The preceding existence proof gives a uniform deterministic algorithm. For the final graph size $n$, choose an odd prime $5n<q<10n$ by Bertrand's postulate. Find a Tutte construction backwards by scanning edges, deleting each candidate and suppressing its endpoints, and testing simplicity and three-vertex-connectivity of the resulting smaller graph. The generation theorem guarantees a successful choice until $K_4$. Its dual tetrahedral positions $0,e_1,e_2,e_3$ yield a stress-free certificate over every prime field: at every tetrahedron vertex the other three differences are independent.
+
+At any stage of size $N$, if the selected edges $e,f$ are parallel, add a parameter $t v$ along a cycle containing $e$ but not $f$, with $v$ outside the span of $\mathbf w_f$. Nonzero $t$ makes the pair nonparallel. A rank minor nonzero at zero has degree at most $3N-3$; selecting one currently nonzero coordinate on each edge excludes at most $3N/2$ additional roots, and exclude $t=0$. Thus fewer than $5n$ field values are forbidden. Scan the field for nonzero directions and full rank. After splitting and joining, use the normalized insertion matrix at $\varepsilon=0$ from the preceding proof. A full-rank minor has degree at most $3(N+2)-3$; there are $3(N+2)/2-1$ old split or unchanged edges, and exclude $\varepsilon=0$. Again fewer than $5n$ values are forbidden. There are $O(n)$ stages, $O(q)$ candidates each, and Gaussian elimination costs $O(n^3)$ field operations per test. Hence $O(n^5)$ field operations suffice, apart from polynomial graph processing and prime selection. This is a constructive rank certificate with prime-qudit dimension below $10n$, not just a genericity assertion.
+
+There is also a polynomial ideal prime-qudit implementation of the cubic gadget. Complete the local isotropic generators to a symplectic basis with commuting complementary Pauli translations. Their common character basis can be chosen as translates of the zero-character vector. In it a Pauli acts by a shift $z\mapsto z+\Delta$ with phase $\zeta^{\kappa+\ell(z)}$ for a linear form $\ell$. The full edge Bell stabilizer has shifts spanning the parity-zero label space, by the rank argument of Section~\ref{arith}. Choose a shift basis by elimination. Applying a generator $k$ times contributes exponent $k\kappa+k\ell(z)+k(k-1)\ell(\Delta)/2$; composing the basis shifts from zero therefore yields a quadratic phase in the free label coordinates (over the odd prime field). This phase is computable by polynomial finite-field elimination and Pauli arithmetic. The local three-qudit symplectic basis changes are standard Clifford transformations \cite{Hostens}. Fanout, teleportation and common linear decoding use $O(n^2)$ ideal qudit operations; the quadratic phase correction uses $O(n^2)$ controlled-phase gates and $O(n)$ single-qudit phases. These counts allow exact prime-qudit gates; they do not assert efficient binary gate synthesis of arbitrary qudit-to-qubit conversions, or fault-tolerant implementation.
+
+\section{A concrete non-Hamiltonian binary witness}\label{petersen}
+
+The Petersen graph has outer vertices $0,\ldots,4$ and inner vertices $5,\ldots,9$, with outer cycle, inner step-two cycle and five matching spokes. The following table is an explicit certificate over $\F_2$ (orientation irrelevant in characteristic two). Each three-bit row specifies $\mathbf w_e$.
+
+\begin{center}
+\begin{tabular}{@{}cc@{\quad}cc@{\quad}cc@{}}
+\hline
+edge&direction&edge&direction&edge&direction\\
+\hline
+$01$&111&$04$&101&$05$&010\\
+$12$&001&$16$&110&$23$&010\\
+$27$&011&$34$&111&$38$&101\\
+$49$&010&$57$&110&$58$&100\\
+$68$&001&$69$&111&$79$&101\\
+\hline
+\end{tabular}
+\end{center}
+
+Use fixed row pairs $(\alpha,\beta)$ for each direction:
+\[
+\begin{array}{c|ccccccc}
+\mathbf w&001&010&011&100&101&110&111\\
+\alpha&010&001&011&001&010&001&011\\
+\beta &100&100&100&010&101&110&101 .
+\end{array}
+\]
+Their cross products give the indicated vectors. At every vertex the incident vectors sum to zero. The thirty equations $A_e(h_u-h_v)=0$, after pinning $h_0=0$, have rank $27$. This is checked by exact binary row reduction in the archive, with an explicit row-combination mask for every coordinate which produces its unit row. The Lean modules verify the actual matrix left inverse, its unpinned constants kernel, local injection and generator commutation, and all nontrivial cuts of the same graph. No approximate matrix-rank test is used. With $c=3,w=1$ this gives $27$ deterministic GHZ qubits against exactly $725/27$ measured bits, gap $4/27$.
+
+For comparison the Petersen graph has no Hamiltonian cycle. An alleged tour crosses between the two five-cycles on either two or four spokes. In the two-spoke case its endpoints must be adjacent both in the outer cycle (difference $\pm1$) and inner cycle (difference $\pm2$), impossible. In the four-spoke case rotate the omitted index to zero. The two edges incident to the omitted-spoke vertex in each cycle must be used, along with the edge joining the two remaining nonadjacent-to-zero vertices, giving two separate five-cycles, not a tour. Thus the positive inventory supported only on its edges cannot be a Hamiltonian mixture. This is a strict obstruction to that particular construction, not a statement that every routing or coding architecture fails.
+
+\section{Other views of the certificate}\label{structural}
+\subsection{Dual stress rigidity}
+The proof of Theorem~\ref{universal} is elementary once the classical cubic generation theorem is used. A second route covers planar cubic graphs and makes the geometric connection explicit. For a simple three-connected planar cubic graph, take the oriented face-cycle matrix $C$, omitting one reference face. Its columns are the signed reduced incidence columns of the connected dual graph, its rows form a primal cycle basis (Euler's formula and divergence cancellation). For positions $Z$ of the dual vertices in three-space, set $\mathbf w=C^{\mathsf T}Z$, translating the reference position to zero. If parallel differences are $\lambda_e \mathbf w_e$, the cycle condition is
+\begin{equation}\label{stress}
+ C\,\operatorname{diag}(\lambda) C^{\mathsf T} Z=0.
+\end{equation}
+This is exactly the equilibrium-stress equation of the dual framework. The dual of a simple 3-connected planar cubic graph triangulates the sphere. Gluck's theorem \cite{Gluck,Nevo} makes a generic triangulated-sphere framework infinitesimally rigid in three dimensions, and its edge count is $3f-6$ for $f$ faces, so its rigidity rows are independent. Thus \eqref{stress} has no nonzero stress and gives a certificate by integer and finite-prime specialization. This independent direct derivation credits the classical rigidity theorem.
+
+For a general cubic graph, \eqref{stress} still expresses the exact algebraic flexibility criterion with a fundamental-cycle matrix $C$: a vector of edge values is a gradient iff every cycle sum vanishes. Theorem~\ref{universal} shows that some choice $Z$ makes the stress map injective for each simple three-edge-connected cubic graph; it does not assert this for arbitrary non-generic choices, or for flows that are chosen independently across edges without the cycle-space constraint.
+
+\subsection{Closure and decomposition along a three-edge cut}
+
+\begin{theorem}[Three-edge sums]\label{sumthm}
+A certified simple cubic graph remains certified after taking a three-edge sum with another certified cubic graph over a common field. Conversely the two capped graphs obtained by cutting a certified cubic graph across a nontrivial three-edge cut both admit certificates over the same field.
+\end{theorem}
+\begin{proof}
+Stack the $3n$ rows of the two independent line-annihilator constraints per edge. Its rank is $3n-3$. The three-dimensional dependence space consists exactly of edge forces $k\times\mathbf w_e$, for constant $k\in k^3$: each force is in the row span on that edge because $(k\times\mathbf w_e)\cdot\mathbf w_e=0$, and summing over the whole graph cancels by divergence. The map from $k$ to the dependence is injective, since at each vertex two incident directions are independent (otherwise a nonzero potential on that vertex alone violates rigidity). This argument uses cross-product minors and works also in characteristic two.
+
+Deleting one vertex and its six incident rows leaves $3n-6$ rows on $3(n-1)$ columns, all independent: an original dependence supported away from the deleted edges vanishes on three incident directions and thus has $k=0$. Hence the punctured graph has constants-only parallel kernel. On joining two punctured certified graphs, align their three outgoing port directions by an invertible linear map, with opposite signs in the second graph. Any two directions in the triple are independent and the third is their negative sum. The glued flow balances. Each punctured part has constant potential, and the difference across parts lies in all three spans, forcing zero.
+
+For the converse, across a three-edge cut the directions sum to zero and cannot be collinear (otherwise a piecewise constant parallel potential exists). In a nontrivial three-edge cut each side is connected by the three-edge-connectivity already proved, and each side's three ports are distinct: two at a single vertex would let us remove that vertex from the side, leaving a nonempty set with cut at most two. A dependence among the internal rows of one side extends to zero on all other edges, including the three cut directions, which force $k=0$. For a side of size $a$, internal row count is $3a-3$, so the internal parallel kernel is constants. Capping the side by one vertex with the old cut directions restores balance; its potential agrees with the constant because the directions have trivial common span. Both capped graphs are simple cubic. This proves the converse and a recursive decomposition principle.
+\end{proof}
+Finite families of rational certificates can be reduced modulo a single sufficiently large prime. A prime-field certificate can similarly be lifted in integral fundamental-cycle coordinates and preserves a witnessed nonzero minor over all but finitely many primes. The explicit binary matrix may thus be combined with rational constructions after common-prime selection.
+
+
+\section{Grouped sparse spokes: a sharp high-inner regime}
+\label{grouped}
+Fix a simple three-edge-connected cubic graph of $M\ge4$ helpers, with inner edge capacity $w$. There are now $n\ge M$ terminals in $M$ nonempty groups $V_j$ of arbitrary sizes $n_j$, summing to $n$. Helper $H_j$ has a spoke of capacity $c$ to each terminal outside $V_j$ and no spoke to its own group. Put $D=1+n(M-2)$.
+
+\begin{theorem}
+For $w\ge c/3$, the deterministic GHZ rate and independently measured key rate are
+\[
+ G=c(M-1),\qquad
+ P=\min\left\{c(M-1),\frac{cn(M-1)(M-2)+3Mw/2}{D}\right\}.
+\]
+Thus at $w=c/3$ the gap equals $c(M-2)/(2D)$, of order $1/n$ for fixed $M,c>0$. The theorem makes no claim about the full unequal-group phase diagram below $c/3$.
+\end{theorem}
+\begin{proof}
+Scale the cubic gadget to inner capacity $c/3$ and discard excess; every terminal receives all helper labels except the one belonging to its group. Parity completes that label as before, so $G=c(M-1)$, matching the singleton cut.
+
+For the measured converse use the fractional sets $\{H_j\}\cup(T\setminus V_j)$ with weight $\alpha=1/D$ and $V\setminus\{T_i\}$ with weight $\beta=(M-2)/D$, where $V$ is the full node set and $T$ its terminals. Helper coverage is $\alpha+n\beta=1$ and terminal coverage $(M-1)\alpha+(n-1)\beta=1$. Every set misses a terminal. The resulting entropy bound has edge coefficients $\alpha$ for inner links and $\beta$ for spokes; together with the singleton cut it gives the stated upper bound for $P$.
+
+In the interval $c/3\le w\le2c(M-1)/(3M)$ assign each terminal rate
+\[
+ r=\frac{c(M-1)-3Mw/2}{D}
+\]
+and helper $j$ rate $(c-r)(n-n_j)$. Here $0\le r\le c$. For an arbitrary subset missing a terminal, let $S$ be its helpers, $h=|S|$, $N_S=\sum_{j\in S}n_j$, $t$ its terminals and $s$ those terminals whose groups belong to $S$. Then $t\le n-1$, $s\ge0$, $s\ge t-n+N_S$ and its internal edge entropy is $w E(S)+c(ht-s)$, with $E(S)$ the number of inner edges induced by $S$.
+For $h=0$ the omniscience constraint is immediate; for $h=1$ its slack is $(c-r)(n-N_S-t+s)+rs\ge0$. For $2\le h<M$ the three-edge cut condition implies $E(S)\le3(h-1)/2$. The slack is at least
+\[
+ (h-1)(c-3w/2-nr)+r(N_S-1)+(n-1-t)(c(h-1)-r)\ge0 .
+\]
+Indeed $D(c-3w/2-nr)=c(1-n)+(3w/2)(2n-1)\ge c/2$, and $N_S\ge1$. For $h=M$ use $N_S=n$, $s=t$, $E(S)=3M/2$ to obtain slack $(n-1-t)(c(M-1)-r)\ge0$.
+Subtracting the total rates from total edge entropy gives $c(M-1)-r$, so the PIN omniscience theorem proves equality. For larger $w$ discard excess inner capacity at the saturation point.
+\end{proof}
+The sparse spokes separate the number of recipients from the number of helpers, yielding a larger asymptotic order of gap than the balanced one-terminal-per-helper family; even here the relative gap vanishes for increasing $n$.
+
+\section{Relay prices and arithmetic consequence}\label{arith}
+
+The whole simplex $\Delta_{n-1}$ with total variation distance gives an operational price comparison valid under arbitrary finite relay refinements within that metric. Inequality \eqref{finiteerror} forces separately measured private-bit cost per unit key at least $n-1$; a terminal spanning tree of $n-1$ unit edges achieves equality. The uniform cycle at $c=2,w=1$ has total wire price \eqref{cost}, giving a deterministic Bell cost at most
+\[
+ n-1-\frac{n-2}{2(n-1)^2}<n-1.
+\]
+The same upper follows from the certified cubic graph at $c=3w$ by scaling. This is not an optimum over all networks in the simplex: embedding Nilsson's prior triangle construction in a three-terminal face and extending to the other recipients by unit links already gives a stronger additive gap of $1/8$ for $n\ge4$. The meaningful new operational result is the exact fixed-family phase law and universal cubic criterion, not a sharper unrestricted simplex optimum. No Euclidean Steiner-tree gap is inferred.
+
+There is also a direct arithmetic tensor consequence of the cycle gadget. Over a field of characteristic different from two, use the unnormalized binary wire $e_0\otimes e_0+e_1\otimes e_1$, one per inner cycle edge and two per spoke. At each helper contract with the linear functional supported on basis inputs for which all outgoing spoke labels agree $z_i=(a_i,b_i)$ and $b_i=x_{i-1}+x_i$ mod two, with coefficient $(-1)^{a_i x_{i-1}}$. Each terminal, receiving all but one label, outputs the common free tuple obtained by parity completion. The inner sum vanishes off the parity support and is $\pm2$ on it; one terminal corrects the sign and divides by two. This is an exact local tensor restriction to the diagonal of size $2^{2(n-1)}$ (helpers reduced to scalars), not merely numerical evidence.
+
+For arbitrary base field $k$, take a prime $q$ different from its characteristic ($q=2$, or $q=3$ in characteristic two), extend finitely to $K/k$ containing a primitive $q$th root $\zeta$, and use cyclic labels modulo $q$. Impose $b_i=x_i-x_{i-1}$, coefficient $\zeta^{a_i x_{i-1}}$, parity correction by the inverse phase and division by $q$. The inner geometric sum gives zero unless both sums of labels vanish and equals $q$ times a phase otherwise. Hence one obtains the $q^{2(n-1)}$-level diagonal by exact restriction over $K$. For any tensor power of that identity, expand the local maps in a fixed $k$-basis of $K$ of size $D=[K:k]$ and apply a $k$-linear functional $K\to k$ with value one on unity. This expresses the target tensor power over $k$ as sum of at most $D^{2n}$ restrictions of the input power, hence as a restriction of their local direct sum. A multiplicative, additive, monotone spectral point therefore gives the same inequality after taking tensor-power roots; the fixed factor disappears. The result is an all-field spectral price inequality \emph{conditional on} a compatible spectrum realizing the prescribed simplex wire distances. It does not assert realizability of arbitrary total-variation metrics, or an exact direct restriction in characteristic two over the original field. The deterministic partition converse is not used in this arithmetic argument.
+
+The cubic certificate also has an all-field tensor consequence, without using quantum probabilities in positive characteristic. Let $k$ be any field. Choose a sufficiently large certified odd prime $q\ne\operatorname{char} k$ and a finite extension $K/k$ containing a primitive $q$th root $\zeta$. On $K^q$ define the same $X(a),Z(b)$ matrices for $a,b\in\F_q$. They have the usual Pauli commutator pairing and $q$th powers one for $X(a)Z(b)$, as $q$ is odd. On the head of an oriented Bell edge use the inverse transpose of the tail Pauli, not complex conjugation; $U\otimes U^{-\mathsf T}$ fixes the unnormalized Bell tensor. The local certificate generators commute and have order dividing $q$, so they simultaneously diagonalize over $K$. The maximal isotropic local label space has dimension three. The full local Pauli group permutes its character eigenspaces transitively, by the nondegenerate symplectic pairing with that local space. Hence all $q^3$ characters occur with equal dimension one (their sum has dimension $q^3$).
+
+For the whole inner graph the Bell stabilizer label space $S$ is isotropic of dimension $3n$. The direct sum $L$ of local commuting label spaces is maximal isotropic of the same dimension. Their intersection consists exactly of the global constant labels, dimension three by \eqref{rigidity}. The commutator map from $S$ to characters of $L$ has kernel $S\cap L^\perp=S\cap L$, and hence image dimension $3n-3$. It lies in the parity-zero subspace of tuples of three-symbol characters, because all Bell stabilizers commute with the three constant generators; equality follows by dimension. The Bell tensor in the product local eigenbasis has support in this parity-zero space, because the constant generators fix it exactly. The stabilizer action permutes the corresponding basis tuples by every parity-zero shift, multiplying coefficients by nonzero scalars. As the Bell tensor is nonzero, every allowed tuple therefore has a nonzero coefficient. This proves the same support assertion purely algebraically, without a positive inner product. At each helper contract with its eigenbasis coordinate covector, supported on identical labels on all its outgoing three-qudit spokes; at every terminal reconstruct the omitted label as before. One terminal divides by the corresponding nonzero total coefficient. The resulting exact tensor is the diagonal of size $q^{3(n-1)}$ over $K$. The fixed-extension descent argument just given makes the spectral inequality valid over $k$ for cubic graphs as well. In positive characteristic this is an algebraic restriction over an extension followed by asymptotic spectral comparison, not a quantum operation defined over $k$.
+
+\section{Verification, prior work and boundaries}
+
+The principal prior inputs are classical communication for omniscience \cite{CN,PIN}, Nilsson's deterministic Bell partition converse and coherent linear processing \cite{Nilsson}, and Tutte's graph construction theorem \cite{Tutte,Goring}. The three-recipient weighted instance is already in Nilsson's equation (15); neither that example nor general coherent network coding is claimed as new. Sun's all-recipient formula \cite{Sun} concerns the different all-user setting (no separate helper set as here). Graph-state routing \cite{Routing} and experimental network key agreement \cite{Experiment} concern different resources or implementations; this is an exact Bell-inventory rate theorem. Gluck's rigidity theorem is used in an alternative planar proof, not claimed as new graph theory. Parallel redrawing and direction constraints are classical \cite{Servatius}; our edge directions are additionally required to form a balanced circulation, and are not ordinary edge differences of generic point positions.
+
+The reproducibility archive provides strict Lean 4.34.1 compilation and native-kernel replay logs for the exact general rate identities and feasible subset inequalities, actual cyclic finite-set counts, weighted phase arithmetic, explicit Petersen binary left-inverse and actual constants kernel, local generator commutation/injection and minimum cut, the normalized edge-insertion limit and polynomial determinant specialization lemmas, and the grouped sparse-spoke fractional cover and subset slack identities (eleven modules). These are discrete/algebraic components of the proofs. The general Hilbert-space Bell/Pauli protocol, information-theoretic partition converse, classical Tutte graph-generation input, graph-level induction assembly and general finite-field transfer are written mathematics or explicit cited prior results; we do not assert end-to-end machine verification. Exact integer/rational regression checks cover the cycle family $3\le n\le9$ including the zero-capacity boundaries; separate binary computations exhaust the Petersen cuts and certify its rank. Additional exact finite-field rank checks on 62 generalized Petersen graphs, $K_{3,3}$, Heawood and M\"obius ladders through thirty vertices are supplementary independent examples, not the proof of Theorem~\ref{universal}. See the archive verification map for exact theorem declarations and receipts.
+
+The general weighted mixture theorem need not exhaust the subtour polytope. Uniform inner capacity in the cubic theorem is essential to the stated phase formulas, beyond the described mixture class. Neither arbitrary graph degree nor all-characteristic existence of the balanced certificate is established. The relative rate gap tends to zero with increasing $n$ in both displayed network families. The polynomial certificate algorithm and ideal prime-qudit gate bounds do not address binary gate synthesis, noisy-device performance, or empirical quantum-network results. Targeted comparison with available graph, coherent network and secret-key literature did not locate these same all-$n$ phase formulas or the universal balanced parallel-flow criterion, but historical priority is unverified.
+
+\paragraph{Contribution and disclosure.}
+The author selected the research problems, interrogated intermediate mathematical arguments and directed solution pathways. OpenAI AI tools assisted mathematical development, formalization, exact computation and drafting. Google Gemini assisted mathematical critique and refinement, including the direct binary spoke-only construction and the grouped sparse-spoke extension. This is an unrefereed preprint; the computational receipts are not independent human peer review.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0.15em}\setlength{\parskip}{0pt}
+\bibitem{CN} I. Csisz\'ar and P. Narayan, Secrecy capacities for multiple terminals, \emph{IEEE Trans. Inform. Theory} 50 (2004), 3047--3061.
+\bibitem{PIN} S. Nitinawarat, C. Ye, A. Barg, P. Narayan and A. Reznik, Secret key generation for a pairwise independent network model, \emph{IEEE Trans. Inform. Theory} 56 (2010), 6482--6489, arXiv:1007.3518v2.
+\bibitem{Nilsson} W. Nilsson, When Bell pairs beat private bits, certXiv:2612.00075v3, 21 December 2026. \url{https://certxiv.org/abs/certxiv:2612.00075v3}.
+\bibitem{Sun} H. Sun, The capacity of conference key agreement over GHZ networks, arXiv:2611.32886v1 (2026).
+\bibitem{Tutte} W. T. Tutte, \emph{Connectivity in Graphs}, Mathematical Expositions 15, University of Toronto Press and Oxford University Press, 1966.
+\bibitem{Goring} F. G\"oring, T. Hofmann and M. Streicher, Uniformly connected graphs, \emph{J. Graph Theory} 101 (2022), 210--225. \href{https://doi.org/10.1002/jgt.22820}{doi:10.1002/jgt.22820}.
+\bibitem{Gluck} H. Gluck, Almost all simply connected closed surfaces are rigid, in \emph{Geometric Topology}, Lecture Notes in Mathematics 438, Springer, 1975, 225--239. \href{https://doi.org/10.1007/BFb0066118}{doi:10.1007/BFb0066118}.
+\bibitem{Servatius} B. Servatius and W. Whiteley, Constraining plane configurations in computer-aided design: combinatorics of directions and lengths, \emph{SIAM J. Discrete Math.} 12 (1999), 136--153. \href{https://doi.org/10.1137/S0895480196307342}{doi:10.1137/S0895480196307342}.
+\bibitem{Hostens} E. Hostens, J. Dehaene and B. De Moor, Stabilizer states and Clifford operations for systems of arbitrary dimensions and modular arithmetic, \emph{Phys. Rev. A} 71 (2005), 042315, arXiv:quant-ph/0408190.
+\bibitem{Nevo} E. Nevo, Embeddability and stresses of graphs, \emph{Combinatorica} 27 (2007), 465--472, arXiv:math/0411009.
+\bibitem{NetworkCoding} M. Epping, H. Kampermann and D. Bru\ss{}, Robust entanglement distribution via quantum network coding, \emph{New J. Phys.} 18 (2016), 103052. \href{https://doi.org/10.1088/1367-2630/18/10/103052}{doi:10.1088/1367-2630/18/10/103052}.
+\bibitem{Routing} F. Hahn, A. Pappa and J. Eisert, Quantum network routing and local complementation, \emph{npj Quantum Information} 5 (2019), 76. \href{https://doi.org/10.1038/s41534-019-0191-6}{doi:10.1038/s41534-019-0191-6}.
+\bibitem{Experiment} A. Pickston et al., Conference key agreement in a quantum network, \emph{npj Quantum Information} 9 (2023), 82. \href{https://doi.org/10.1038/s41534-023-00750-4}{doi:10.1038/s41534-023-00750-4}.
+\end{thebibliography}
+\end{document}
