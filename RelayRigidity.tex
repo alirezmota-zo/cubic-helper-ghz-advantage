@@ -26,8 +26,8 @@
 \setlength{\parskip}{0.15em}
 \title{Exact deterministic GHZ advantage on cubic helper networks\\[.4em]
 \large Balanced parallel flows and measured-key phase boundaries}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}\thanks{ORCID: \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -82,7 +82,7 @@ For the equality classes of Theorem~\ref{mainrate}, put $c>0$. Then $G>P$ exactl
 and for $c/2\le W\le cd/n$ the gap is $(cd-nW)/d^2$. Outside this interval the gap is zero. Its maximum is $c(n-2)/(2d^2)$ at $W=c/2$. The ratio is also maximized there: it is increasing on the first linear interval and decreasing on the second, and its peak is $2d^3/(2d^3-(n-2))=1+O(n^{-2})$. In particular $c=2,w=1$ on a cycle gives $G=2d$ and $P=2d-(n-2)/d^2$; this holds on every genuine induced odd helper cycle $n\ge5$ and also on even cycles. The parity of $n$ is not essential. For $n=3$, the weighted formulas are exactly Nilsson's earlier equation (15) \cite{Nilsson}.
 \end{corollary}
 
-The new cubic assertion rests on the following algebraic theorem. Orient each edge $e=(u,v)$, and let $w_e$ denote a vector rather than its capacity. We will distinguish these two uses by bold notation for vectors.
+The cubic assertion rests on the following algebraic theorem. Orient each edge $e=(u,v)$, and let $w_e$ denote a vector rather than its capacity. We will distinguish these two uses by bold notation for vectors.
 
 \begin{definition}[Balanced parallel certificate]\label{certdef}
 Over a field $k$, a balanced parallel certificate is a choice $\mathbf w_e\in k^3\setminus\{0\}$ satisfying signed divergence zero at each vertex and the implication
@@ -238,7 +238,7 @@ Choose an oriented simple cycle through $ab$ (the subdivided old graph without $
 
 \emph{Base and generation.} The tetrahedral graph $K_4$ has a certificate by planar duality: place its four dual vertices at $0,e_1,e_2,e_3$ and use oriented differences along adjacent dual faces as primal flows. Divergence vanishes by cancellation of face differences. Any parallel potential gives coefficients $\lambda_e$ whose cycle equation is exactly the dual equilibrium-stress equation: sum the edge differences around every face. At each tetrahedral dual vertex its three incident difference vectors are linearly independent, so all coefficients vanish and the potential is constant.
 
-The classical cubic corollary of Tutte's three-connected graph construction says that each finite simple three-connected cubic graph is obtained from $K_4$ by repeatedly subdividing two distinct edges and joining their new vertices, keeping three-connectivity \cite{Tutte,Goring}. The general inverse operation removes an edge and suppresses its degree-two ends; for a cubic graph both ends are suppressed, yielding a smaller cubic graph. This is the prior graph generation theorem, not a new Hamiltonicity result.
+The classical cubic corollary of Tutte's three-connected graph construction says that each finite simple three-connected cubic graph is obtained from $K_4$ by repeatedly subdividing two distinct edges and joining their new vertices, keeping three-connectivity \cite{Tutte,Goring}. The general inverse operation removes an edge and suppresses its degree-two ends; for a cubic graph both ends are suppressed, yielding a smaller cubic graph. This step uses Tutte's graph generation theorem.
 
 A simple three-edge-connected cubic graph is three-vertex-connected. It has no articulation vertex (two separated components would each require at least three incident edges). If deletion of two vertices separates it, each resulting component needs at least three crossing edges to the two deleted vertices. There can be only two components, each with three crossings, and no edge joining the deleted pair. Neither component attaches exclusively to one of the deleted vertices, for that would give an articulation. Hence the attachments are split two and one; adjoining the deleted vertex with two attachments to its component makes a cut of size two, a contradiction. Therefore Tutte's construction applies, and every intermediate graph is also three-edge-connected. Inducting by the joining operation proves rational certification for all graphs in the theorem.
 
@@ -296,6 +296,8 @@ This is exactly the equilibrium-stress equation of the dual framework. The dual 
 
 For a general cubic graph, \eqref{stress} still expresses the exact algebraic flexibility criterion with a fundamental-cycle matrix $C$: a vector of edge values is a gradient iff every cycle sum vanishes. Theorem~\ref{universal} shows that some choice $Z$ makes the stress map injective for each simple three-edge-connected cubic graph; it does not assert this for arbitrary non-generic choices, or for flows that are chosen independently across edges without the cycle-space constraint.
 
+Writing $c_e$ for the columns of $C$, the stress map has columns $c_e\otimes (Z^{\mathsf T}c_e)$ up to the ordering of coordinates. For generic $Z$ this is the three-dimensional rigidity matroid of the cographic representation in the sense of Develin, Martin and Reiner \cite[Definition~2.3]{DMR}. Theorem~\ref{universal} establishes independence for the stated cubic family.
+
 \subsection{Closure and decomposition along a three-edge cut}
 
 \begin{theorem}[Three-edge sums]\label{sumthm}
@@ -348,7 +350,7 @@ The whole simplex $\Delta_{n-1}$ with total variation distance gives an operatio
 \[
  n-1-\frac{n-2}{2(n-1)^2}<n-1.
 \]
-The same upper follows from the certified cubic graph at $c=3w$ by scaling. This is not an optimum over all networks in the simplex: embedding Nilsson's prior triangle construction in a three-terminal face and extending to the other recipients by unit links already gives a stronger additive gap of $1/8$ for $n\ge4$. The meaningful new operational result is the exact fixed-family phase law and universal cubic criterion, not a sharper unrestricted simplex optimum. No Euclidean Steiner-tree gap is inferred.
+The same upper follows from the certified cubic graph at $c=3w$ by scaling. This is not an optimum over all networks in the simplex: embedding Nilsson's prior triangle construction in a three-terminal face and extending to the other recipients by unit links already gives a stronger additive gap of $1/8$ for $n\ge4$. The result here is the exact fixed-family phase law and universal cubic criterion, not a sharper unrestricted simplex optimum. No Euclidean Steiner-tree gap is inferred.
 
 There is also a direct arithmetic tensor consequence of the cycle gadget. Over a field of characteristic different from two, use the unnormalized binary wire $e_0\otimes e_0+e_1\otimes e_1$, one per inner cycle edge and two per spoke. At each helper contract with the linear functional supported on basis inputs for which all outgoing spoke labels agree $z_i=(a_i,b_i)$ and $b_i=x_{i-1}+x_i$ mod two, with coefficient $(-1)^{a_i x_{i-1}}$. Each terminal, receiving all but one label, outputs the common free tuple obtained by parity completion. The inner sum vanishes off the parity support and is $\pm2$ on it; one terminal corrects the sign and divides by two. This is an exact local tensor restriction to the diagonal of size $2^{2(n-1)}$ (helpers reduced to scalars), not merely numerical evidence.
 
@@ -360,14 +362,16 @@ For the whole inner graph the Bell stabilizer label space $S$ is isotropic of di
 
 \section{Verification, prior work and boundaries}
 
-The principal prior inputs are classical communication for omniscience \cite{CN,PIN}, Nilsson's deterministic Bell partition converse and coherent linear processing \cite{Nilsson}, and Tutte's graph construction theorem \cite{Tutte,Goring}. The three-recipient weighted instance is already in Nilsson's equation (15); neither that example nor general coherent network coding is claimed as new. Sun's all-recipient formula \cite{Sun} concerns the different all-user setting (no separate helper set as here). Graph-state routing \cite{Routing} and experimental network key agreement \cite{Experiment} concern different resources or implementations; this is an exact Bell-inventory rate theorem. Gluck's rigidity theorem is used in an alternative planar proof, not claimed as new graph theory. Parallel redrawing and direction constraints are classical \cite{Servatius}; our edge directions are additionally required to form a balanced circulation, and are not ordinary edge differences of generic point positions.
+The principal prior inputs are classical communication for omniscience \cite{CN,PIN}, Nilsson's deterministic Bell partition converse and coherent linear processing \cite{Nilsson}, and Tutte's graph construction theorem \cite{Tutte,Goring}. The three-recipient weighted instance is already in Nilsson's equation (15). Sun's all-recipient formula \cite{Sun} concerns the different all-user setting (no separate helper set as here). Graph-state routing \cite{Routing} and experimental network key agreement \cite{Experiment} concern different resources or implementations; this is an exact Bell-inventory rate theorem. The alternative planar proof uses Gluck's rigidity theorem. Parallel redrawing and direction constraints are classical \cite{Servatius}; our edge directions are additionally required to form a balanced circulation, and are not ordinary edge differences of generic point positions.
 
 The reproducibility archive provides strict Lean 4.34.1 compilation and native-kernel replay logs for the exact general rate identities and feasible subset inequalities, actual cyclic finite-set counts, weighted phase arithmetic, explicit Petersen binary left-inverse and actual constants kernel, local generator commutation/injection and minimum cut, the normalized edge-insertion limit and polynomial determinant specialization lemmas, and the grouped sparse-spoke fractional cover and subset slack identities (eleven modules). These are discrete/algebraic components of the proofs. The general Hilbert-space Bell/Pauli protocol, information-theoretic partition converse, classical Tutte graph-generation input, graph-level induction assembly and general finite-field transfer are written mathematics or explicit cited prior results; we do not assert end-to-end machine verification. Exact integer/rational regression checks cover the cycle family $3\le n\le9$ including the zero-capacity boundaries; separate binary computations exhaust the Petersen cuts and certify its rank. Additional exact finite-field rank checks on 62 generalized Petersen graphs, $K_{3,3}$, Heawood and M\"obius ladders through thirty vertices are supplementary independent examples, not the proof of Theorem~\ref{universal}. See the archive verification map for exact theorem declarations and receipts.
 
-The general weighted mixture theorem need not exhaust the subtour polytope. Uniform inner capacity in the cubic theorem is essential to the stated phase formulas, beyond the described mixture class. Neither arbitrary graph degree nor all-characteristic existence of the balanced certificate is established. The relative rate gap tends to zero with increasing $n$ in both displayed network families. The polynomial certificate algorithm and ideal prime-qudit gate bounds do not address binary gate synthesis, noisy-device performance, or empirical quantum-network results. Targeted comparison with available graph, coherent network and secret-key literature did not locate these same all-$n$ phase formulas or the universal balanced parallel-flow criterion, but historical priority is unverified.
+The general weighted mixture theorem need not exhaust the subtour polytope. Uniform inner capacity in the cubic theorem is essential to the stated phase formulas, beyond the described mixture class. Neither arbitrary graph degree nor all-characteristic existence of the balanced certificate is established. The relative rate gap tends to zero with increasing $n$ in both displayed network families. The polynomial certificate algorithm and ideal prime-qudit gate bounds do not address binary gate synthesis, noisy-device performance, or empirical quantum-network results.
 
 \paragraph{Contribution and disclosure.}
-The author selected the research problems, interrogated intermediate mathematical arguments and directed solution pathways. OpenAI AI tools assisted mathematical development, formalization, exact computation and drafting. Google Gemini assisted mathematical critique and refinement, including the direct binary spoke-only construction and the grouped sparse-spoke extension. This is an unrefereed preprint; the computational receipts are not independent human peer review.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI tools assisted mathematical development, formalization, exact computation and drafting. Google Gemini assisted mathematical critique and refinement, including the direct binary spoke-only construction and the grouped sparse-spoke extension. This is an unrefereed preprint; the computational receipts are not independent human peer review.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0.15em}\setlength{\parskip}{0pt}
 \bibitem{CN} I. Csisz\'ar and P. Narayan, Secrecy capacities for multiple terminals, \emph{IEEE Trans. Inform. Theory} 50 (2004), 3047--3061.
@@ -383,5 +387,6 @@ The author selected the research problems, interrogated intermediate mathematica
 \bibitem{NetworkCoding} M. Epping, H. Kampermann and D. Bru\ss{}, Robust entanglement distribution via quantum network coding, \emph{New J. Phys.} 18 (2016), 103052. \href{https://doi.org/10.1088/1367-2630/18/10/103052}{doi:10.1088/1367-2630/18/10/103052}.
 \bibitem{Routing} F. Hahn, A. Pappa and J. Eisert, Quantum network routing and local complementation, \emph{npj Quantum Information} 5 (2019), 76. \href{https://doi.org/10.1038/s41534-019-0191-6}{doi:10.1038/s41534-019-0191-6}.
 \bibitem{Experiment} A. Pickston et al., Conference key agreement in a quantum network, \emph{npj Quantum Information} 9 (2023), 82. \href{https://doi.org/10.1038/s41534-023-00750-4}{doi:10.1038/s41534-023-00750-4}.
+\bibitem{DMR} M. Develin, J. L. Martin and V. Reiner, \href{https://arxiv.org/abs/math/0503050}{Rigidity theory for matroids}, arXiv:math/0503050 (2005), Definition~2.3 and Section~6.1.
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,10 @@
 # Exact deterministic GHZ advantage on cubic helper networks
 
+**Revision of 26 December 2026.** The stress criterion is identified with the generic rigidity representation of [Develin, Martin and Reiner](https://arxiv.org/pdf/math/0503050). The paper proves independence for simple three-edge-connected cubic graphs, with balanced flow directions. Nilsson’s three-recipient case remains credited.
+
 Balanced parallel flows and measured-key phase boundaries
 
-**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 25 December 2026
+**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 26 December 2026
 
 [Read the paper (PDF)](RelayRigidity.pdf) · [LaTeX source](RelayRigidity.tex) · [Reproducibility archive](RelayRigidity-source-and-checks.zip) · [Verification scope](VERIFICATION.md)
 
@@ -18,6 +20,12 @@ The supplied archive contains the exact PDF and TeX, 11 Lean 4.34.1 modules, fre
 
 ## Contribution and disclosure
 
-The author selected the research problems, interrogated intermediate mathematical arguments and directed solution pathways. OpenAI AI tools assisted mathematical development, formalization, exact computation and drafting. Google Gemini assisted mathematical critique and refinement, including the direct binary spoke-only construction and grouped sparse-spoke extension.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI tools assisted mathematical development, formalization, exact computation and drafting. Google Gemini assisted mathematical critique and refinement, including the direct binary spoke-only construction and grouped sparse-spoke extension.
 
 Original material is proposed for publication under CC BY 4.0; external dependencies retain their own licenses. See [LICENSE](LICENSE).
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
